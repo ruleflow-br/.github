@@ -1,11 +1,7 @@
-# .github
+# RuleFlow organization profile
 
-Organization profile and shared GitHub configuration for RuleFlow.
+This repository contains the organization profile and shared GitHub configuration. RuleFlow's hosted commercial service was discontinued; the technical portfolio is being prepared for open-source publication and local-first use.
 
-Part of the [RuleFlow](https://github.com/ruleflow-br/ruleflow) platform.
+See [the organization profile](profile/README.md) for the technical overview and actual publication status.
 
-Holds the org public profile (`profile/README.md`) and shared workflow/issue/PR templates.
-
-## Status
-
-Phase 0 scaffold — repository bootstrapped; implementation lands in its roadmap phase.
+The profile text is released under Apache-2.0. Component licenses and notices are maintained in their respective repositories. This repository does not authorize cloud deployment or indicate that hosted services are active.
