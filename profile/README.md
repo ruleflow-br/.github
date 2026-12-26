@@ -1,29 +1,45 @@
 # RuleFlow
 
-**An open-source technical portfolio for deterministic decision automation and workflow orchestration.**
+**Deterministic decision automation and workflow orchestration — built in Rust.**
 
-RuleFlow was built as an AWS-native platform for business rules, decision tables, workflow compilation and enterprise governance. The hosted commercial service was discontinued. The engine is now published for local-first, open-source exploration; no paid hosting or deployed AWS service is required.
+[![Engine CI](https://github.com/ruleflow-br/ruleflow-engine-oss/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ruleflow-br/ruleflow-engine-oss/actions/workflows/ci.yml) [![Engine security](https://github.com/ruleflow-br/ruleflow-engine-oss/actions/workflows/security.yml/badge.svg?branch=main)](https://github.com/ruleflow-br/ruleflow-engine-oss/actions/workflows/security.yml) [![Release](https://img.shields.io/badge/release-v0.12.0-blue)](https://github.com/ruleflow-br/ruleflow-engine-oss/releases/tag/v0.12.0) [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](https://github.com/ruleflow-br/ruleflow-engine-oss/blob/main/LICENSE)
+
+RuleFlow separates business rules from application code. Its engine evaluates versioned decision models, produces explainable execution traces, validates and compares model snapshots, and interprets or compiles workflows. The same core Rust implementation is reused by native and WebAssembly consumers.
+
+Originally built for an AWS-native commercial platform, RuleFlow is now a **local-first open-source technical portfolio** maintained by [Gustavo Magalhães](https://github.com/gutinhomagalhaes). The hosted commercial service has been discontinued. The public projects require no paid service, account, cloud credentials or deployed AWS infrastructure.
+
+## Explore the public projects
+
+| Repository | What you can review |
+| --- | --- |
+| [**RuleFlow Engine**](https://github.com/ruleflow-br/ruleflow-engine-oss) | Ten-crate Rust workspace: typed values, expression evaluation, decision tables, validation, workflow interpretation, ASL compilation, semantic diffs and HTTP/Lambda adapters. [Release v0.12.0](https://github.com/ruleflow-br/ruleflow-engine-oss/releases/tag/v0.12.0) |
+| [**RuleFlow WASM**](https://github.com/ruleflow-br/ruleflow-wasm-oss) | Thin WebAssembly bindings over the same engine, a browser harness and Node-based parity tests. |
+| [**RuleFlow Examples**](https://github.com/ruleflow-br/ruleflow-examples-oss) | Synthetic loan and onboarding models with embedded decision tests and locally verified workflow compilation. |
+| [**RuleFlow Integrations**](https://github.com/ruleflow-br/integrations) | Local HTTP integration demo and multi-language historical control-plane API references. |
+
+Each public project is licensed under Apache-2.0. The former SaaS, including infrastructure and commercial application components, is not part of the public release.
 
 ## Engineering focus
 
-- **Rust:** typed values, a deterministic expression evaluator, decision tables, workflow interpretation and compilation, HTTP and Lambda adapters.
-- **WebAssembly:** reusable engine bindings and a Rust/Leptos Studio frontend.
-- **Go:** platform control-plane APIs and connector workers.
-- **Architecture:** contract-driven boundaries, tenant isolation, authentication, event-driven orchestration, and automated CI/security checks.
+- **Rust systems design:** a typed model, deterministic expression language, Decimal-backed arithmetic, civil dates and a focused public façade.
+- **Explainability and correctness:** node-level reason codes, structural validation, embedded test cases and stable-ID semantic diffs.
+- **Workflow semantics:** local interpretation, result merging, parallel branches, gateways, retry/catch and Amazon States Language compilation.
+- **Portable execution:** shared evaluation logic behind a local Axum HTTP service and WebAssembly bindings.
+- **Release discipline:** reproducible locked builds, minimum Rust version 1.88, formatting, Clippy, native/WASM tests, and dependency/license/secret scanning.
 
-## Explore the project
+## Start here
 
-| Component | Description | Release status |
-| --- | --- | --- |
-| [RuleFlow Engine](https://github.com/ruleflow-br/ruleflow-engine-oss) | Rust workspace (10 crates), RuleFlow Model and deterministic execution | [v0.12.0 public release](https://github.com/ruleflow-br/ruleflow-engine-oss/releases/tag/v0.12.0), Apache-2.0; Rust 1.88 minimum |
-| RuleFlow WASM | WebAssembly bindings | Candidate validation pending |
-| RuleFlow Studio | Rust/WASM visual modeling interface | Candidate validation pending |
-| [Integrations](https://github.com/ruleflow-br/integrations) | API integration examples | Public |
+1. [Read the architecture and trade-offs](https://github.com/ruleflow-br/ruleflow-engine-oss/blob/main/docs/architecture.md).
+2. [Run the engine locally](https://github.com/ruleflow-br/ruleflow-engine-oss#quick-start) with the synthetic decision fixture.
+3. [Explore the browser harness](https://github.com/ruleflow-br/ruleflow-wasm-oss#build-and-run) or [run both example models](https://github.com/ruleflow-br/ruleflow-examples-oss#run-locally).
+4. [Inspect the source and release checks](https://github.com/ruleflow-br/ruleflow-engine-oss/releases/tag/v0.12.0).
 
-Other technical components are being reviewed for open-source publication. The target license for reviewed owner-controlled source is Apache-2.0; check each published repository for its actual license and notices.
+The first engine release passed 116 workspace tests on stable Rust and on Rust 1.88; the WASM wrapper passed four Node-based WebAssembly tests. See [engine CI](https://github.com/ruleflow-br/ruleflow-engine-oss/actions/runs/51952122542), [engine security](https://github.com/ruleflow-br/ruleflow-engine-oss/actions/runs/51952122480), and [WASM CI](https://github.com/ruleflow-br/ruleflow-wasm-oss/actions/runs/51952977432) for the original release evidence. Current results are available in each repository's Actions tab.
 
-## Development practice
+## About this portfolio
 
-RuleFlow is maintained as a technical portfolio by its owner, Gustavo Magalhães. Development used AI-assisted tooling alongside human-led architecture, implementation review, testing and release decisions. Review the source, design documents and reproducible tests to evaluate the engineering.
+The original platform also included a Rust/Leptos Studio interface, Go control-plane services and AWS orchestration infrastructure. Those commercial components remain private. Public source releases are deliberately separated from the original histories.
 
-No active hosted service or cloud credentials are needed to inspect the published code.
+Development is human-led with AI-assisted tooling. Architecture, design choices, review, testing and release decisions are the focus of this portfolio. Contributions and constructive technical feedback are welcome; use the relevant repository's issue tracker, and report security issues through its [security guidance](https://github.com/ruleflow-br/ruleflow-engine-oss/blob/main/SECURITY.md).
+
+**License:** Apache-2.0, with component-specific notices in each repository. Pre-1.0 software; no hosted service or support SLA is offered.

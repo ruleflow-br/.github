@@ -1,7 +1,11 @@
 # RuleFlow organization profile
 
-This repository contains the organization profile and shared GitHub configuration. RuleFlow's hosted commercial service was discontinued; the technical portfolio is being prepared for open-source publication and local-first use.
+This repository contains the [public organization profile](profile/README.md) for [RuleFlow](https://github.com/ruleflow-br), a local-first open-source technical portfolio focused on deterministic decisions and workflows in Rust.
 
-See [the organization profile](profile/README.md) for the technical overview and actual publication status.
+Start with the [RuleFlow Engine v0.12.0 release](https://github.com/ruleflow-br/ruleflow-engine-oss/releases/tag/v0.12.0). Explore the [WASM bindings](https://github.com/ruleflow-br/ruleflow-wasm-oss), [synthetic examples](https://github.com/ruleflow-br/ruleflow-examples-oss) and [integrations](https://github.com/ruleflow-br/integrations).
 
-The profile text is released under Apache-2.0. Component licenses and notices are maintained in their respective repositories. This repository does not authorize cloud deployment or indicate that hosted services are active.
+The hosted commercial platform has been discontinued. This repository contains profile documentation only; it does not configure or deploy cloud services.
+
+## License
+
+The profile text is available under the [Apache-2.0 license](LICENSE). See [NOTICE](NOTICE) and each public component's own license and notices.
