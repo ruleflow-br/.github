@@ -1,48 +1,85 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ruleflow-br/ruleflow-wasm-oss/aa2669e2b038569f4d6664b450dc8aadaeffa1bf/playground/logo-symbol-color-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ruleflow-br/ruleflow-wasm-oss/aa2669e2b038569f4d6664b450dc8aadaeffa1bf/playground/logo-symbol-color-light.svg">
+  <img alt="RuleFlow logo" src="https://raw.githubusercontent.com/ruleflow-br/ruleflow-wasm-oss/aa2669e2b038569f4d6664b450dc8aadaeffa1bf/playground/logo-symbol-color-light.svg" width="64">
+</picture>
+
 # RuleFlow
 
-**Deterministic decision automation and workflow orchestration — built in Rust.**
+**Deterministic decision automation and visual workflow orchestration — built in Rust.**
 
-[![Engine CI](https://github.com/ruleflow-br/ruleflow-engine-oss/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ruleflow-br/ruleflow-engine-oss/actions/workflows/ci.yml) [![Engine security](https://github.com/ruleflow-br/ruleflow-engine-oss/actions/workflows/security.yml/badge.svg?branch=main)](https://github.com/ruleflow-br/ruleflow-engine-oss/actions/workflows/security.yml) [![Release](https://img.shields.io/badge/release-v0.12.0-blue)](https://github.com/ruleflow-br/ruleflow-engine-oss/releases/tag/v0.12.0) [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](https://github.com/ruleflow-br/ruleflow-engine-oss/blob/main/LICENSE)
+[![Engine CI](https://github.com/ruleflow-br/ruleflow-engine-oss/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ruleflow-br/ruleflow-engine-oss/actions/workflows/ci.yml) [![Playground Pages](https://github.com/ruleflow-br/ruleflow-wasm-oss/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/ruleflow-br/ruleflow-wasm-oss/actions/workflows/pages.yml) [![Engine security](https://github.com/ruleflow-br/ruleflow-engine-oss/actions/workflows/security.yml/badge.svg?branch=main)](https://github.com/ruleflow-br/ruleflow-engine-oss/actions/workflows/security.yml) [![Engine v0.12.2](https://img.shields.io/badge/engine-v0.12.2-blue)](https://github.com/ruleflow-br/ruleflow-engine-oss/commit/2bac338c8d8780033573b071882e7441cfde9ebf) [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](https://github.com/ruleflow-br/ruleflow-engine-oss/blob/main/LICENSE)
 
-**[Launch the interactive RuleFlow Playground](https://ruleflow-br.github.io/ruleflow-wasm-oss/)** — edit decision tables and expressions, build [visual workflows](https://ruleflow-br.github.io/ruleflow-wasm-oss/workflow.html), execute the actual Rust engine in WebAssembly, and inspect decision and workflow traces. No account, backend or AWS infrastructure required.
+**[Try Workflow Studio](https://ruleflow-br.github.io/ruleflow-wasm-oss/workflow.html) · [Try the Decision Playground](https://ruleflow-br.github.io/ruleflow-wasm-oss/) · [Read the Rust source](https://github.com/ruleflow-br/ruleflow-engine-oss) · [Technical portfolio walkthrough](https://github.com/ruleflow-br/.github/blob/main/PORTFOLIO.md)**
 
-RuleFlow separates business rules from application code. Its engine evaluates versioned decision models, produces explainable execution traces, validates and compares model snapshots, and interprets or compiles workflows. The same core Rust implementation is reused by native and WebAssembly consumers.
+RuleFlow separates business rules from application code. A single Rust engine evaluates versioned JSON decision models, interprets workflows with explainable traces, and compiles state machines to AWS Step Functions' Amazon States Language (ASL). Its actual compiled WebAssembly runs in the browser: no sign-in, backend, database, cloud credentials, or active AWS deployment is required.
 
-Originally built for an AWS-native commercial platform, RuleFlow is now a **local-first open-source technical portfolio** maintained by [Gustavo Magalhães](https://github.com/gutinhomagalhaes). The hosted commercial service has been discontinued. The public projects require no paid service, account, cloud credentials or deployed AWS infrastructure.
+Originally developed for an AWS-native commercial platform, RuleFlow is now a **local-first open-source engineering portfolio**, maintained by [Gustavo Magalhães](https://github.com/gutinhomagalhaes). The hosted commercial service has been discontinued. The public repositories are intentionally separated from the private commercial components.
 
-## Explore the public projects
+## Interactive showcase
 
-| Repository | What you can review |
+| Capability | What to try |
 | --- | --- |
-| [**RuleFlow Engine**](https://github.com/ruleflow-br/ruleflow-engine-oss) | Ten-crate Rust workspace: typed values, expression evaluation, decision tables, validation, workflow interpretation, ASL compilation, semantic diffs and HTTP/Lambda adapters. [Release v0.12.0](https://github.com/ruleflow-br/ruleflow-engine-oss/releases/tag/v0.12.0) |
-| [**RuleFlow WASM**](https://github.com/ruleflow-br/ruleflow-wasm-oss) | Thin WebAssembly bindings over the same engine, an interactive [browser playground](https://ruleflow-br.github.io/ruleflow-wasm-oss/), visual workflow builder with ASL export, Node-based parity tests and Chromium regression checks. |
-| [**RuleFlow Examples**](https://github.com/ruleflow-br/ruleflow-examples-oss) | Synthetic loan and onboarding models with embedded decision tests and locally verified workflow compilation. |
-| [**RuleFlow Integrations**](https://github.com/ruleflow-br/integrations) | Local HTTP integration demo and multi-language historical control-plane API references. |
+| **Decision evaluation** | Edit decision tables, hit policies, expressions and input data; run embedded tests and inspect node-level reason codes. |
+| **Visual workflow editor** | Drag nodes, connect transitions on the canvas, configure gateways and parallel branches, validate models and export project JSON. |
+| **Live execution** | Run a workflow with deterministic task mocks and observe executed steps, traversed transitions, actual trace events and final state. |
+| **Real step-by-step debugger** | Set scoped breakpoints and use Step into, Continue, Pause or Stop. The Rust interpreter suspends at an awaited checkpoint and resumes the same execution. |
+| **Execution timeline and variables** | Select a step occurrence to inspect its scope, start offset, duration and reason; compare before/after snapshots and variable changes in debug mode. |
+| **ASL compilation** | Export a real Step Functions definition locally without deploying resources. |
 
-Each public project is licensed under Apache-2.0. The former SaaS, including infrastructure and commercial application components, is not part of the public release.
+### A three-minute demo
 
-## Engineering focus
+1. Open [Workflow Studio](https://ruleflow-br.github.io/ruleflow-wasm-oss/workflow.html) and select **Order fulfillment**.
+2. Add a breakpoint to the `route` gateway. Click **Debug workflow**, then **Step into**.
+3. The interpreter pauses before the gateway. Select the `classify` occurrence in the timeline and inspect **Changes**: the decision writes `route: EXPRESS`, `shipping_fee: 12` and `handling_days: 1`.
+4. Click **Continue**. Inspect the completed trace and final state. The default scenario records 10 executed steps and 20 interpreter events, including both parallel branches.
+5. Change the scenario or a canvas connection and rerun; the result is evaluated by the Rust engine rather than scripted UI logic.
 
-- **Rust systems design:** a typed model, deterministic expression language, Decimal-backed arithmetic, civil dates and a focused public façade.
-- **Explainability and correctness:** node-level reason codes, structural validation, embedded test cases and stable-ID semantic diffs.
-- **Workflow semantics:** local interpretation, result merging, parallel branches, gateways, retry/catch and Amazon States Language compilation.
-- **Portable execution:** shared evaluation logic behind a local Axum HTTP service and WebAssembly bindings.
-- **Release discipline:** reproducible locked builds, minimum Rust version 1.88, formatting, Clippy, native/WASM tests, and dependency/license/secret scanning.
+## Sample workflows
 
-## Start here
+Four editable projects, each with three deterministic scenarios:
 
-1. [Try the live playground](https://ruleflow-br.github.io/ruleflow-wasm-oss/) — edit a rule and inspect the resulting trace, or [create and simulate a workflow](https://ruleflow-br.github.io/ruleflow-wasm-oss/workflow.html).
-2. [Read the architecture and trade-offs](https://github.com/ruleflow-br/ruleflow-engine-oss/blob/main/docs/architecture.md).
-3. [Run the engine locally](https://github.com/ruleflow-br/ruleflow-engine-oss#quick-start) with the synthetic decision fixture.
-4. [Build the playground locally](https://github.com/ruleflow-br/ruleflow-wasm-oss#build-and-run) or [run both example models](https://github.com/ruleflow-br/ruleflow-examples-oss#run-locally).
-5. [Inspect the source and release checks](https://github.com/ruleflow-br/ruleflow-engine-oss/releases/tag/v0.12.0).
+| Example | Demonstrates |
+| --- | --- |
+| [Order fulfillment](https://github.com/ruleflow-br/ruleflow-wasm-oss/blob/main/playground/order-workflow.json) | Decision routing, service mock, caught dispatch failure, parallel fulfillment and wait. |
+| [Credit application review](https://github.com/ruleflow-br/ruleflow-wasm-oss/blob/main/playground/credit-review-workflow.json) | Synthetic eligibility assessment, human review and caught identity-check failure. |
+| [Transaction risk triage](https://github.com/ruleflow-br/ruleflow-wasm-oss/blob/main/playground/fraud-triage-workflow.json) | Synthetic risk classification, ordered gateway branches, human investigation and audit mocks. |
+| [Document approval](https://github.com/ruleflow-br/ruleflow-wasm-oss/blob/main/playground/document-approval-workflow.json) | Parallel format/signature checks, human review, archive failure and exception path. |
 
-The first engine release passed 116 workspace tests on stable Rust and on Rust 1.88; the WASM wrapper passed four Node-based WebAssembly tests. See [engine CI](https://github.com/ruleflow-br/ruleflow-engine-oss/actions/runs/51952122542), [engine security](https://github.com/ruleflow-br/ruleflow-engine-oss/actions/runs/51952122480), and [WASM CI](https://github.com/ruleflow-br/ruleflow-wasm-oss/actions/runs/51952977432) for the original release evidence. The [playground deployment and browser regression checks](https://github.com/ruleflow-br/ruleflow-wasm-oss/actions/runs/51958296260) also passed, including rule edits, trace export, invalid-model handling, embedded test cases and a mobile viewport. Current results are available in each repository's Actions tab.
+These are **synthetic software demonstrations**, not actual lending, fraud, compliance or operational policies.
+
+## Public repositories
+
+| Repository | Focus |
+| --- | --- |
+| [**ruleflow-engine-oss**](https://github.com/ruleflow-br/ruleflow-engine-oss) | Ten-crate Rust workspace: typed values, deterministic expression parser/evaluator, decision tables, validation, workflow interpretation, ASL compilation, semantic diffs and HTTP/Lambda adapters. |
+| [**ruleflow-wasm-oss**](https://github.com/ruleflow-br/ruleflow-wasm-oss) | Thin JSON/WASM façade, Web Worker, decision editor, drag-and-drop Workflow Studio, resumable debugger, timeline, variable inspector and browser tests. |
+| [**ruleflow-examples-oss**](https://github.com/ruleflow-br/ruleflow-examples-oss) | Standalone loan and onboarding models, embedded decision cases and locally verified ASL compilation against the original public tagged release. |
+| [**integrations**](https://github.com/ruleflow-br/integrations) | Verified local Axum HTTP integration and clearly labeled historical multi-language API-contract references. |
+
+## Engineering highlights
+
+- **Deterministic Rust core:** Decimal-backed values, a restricted expression language, civil dates backed by `time`, typed models and structured validation errors.
+- **Shared execution semantics:** Rust façade consumed by the WebAssembly binding and local Axum server; native adapters are separate crates.
+- **Awaitable checkpoints:** a shared synchronous/asynchronous interpreter core, exact scope paths for nested branches, and a debug-specific cancellation error without changing legacy simulation variants.
+- **Explainability and correctness:** reason codes, ordered traces, embedded test cases, scope-local state snapshots and stable-ID semantic diffs.
+- **Release discipline:** locked builds, Rust 1.88 minimum, formatting, Clippy, native/WASM tests, browser regression checks, dependency/license checks and secret scanning.
+
+## Verification and reproducibility
+
+| Evidence | Verified snapshot |
+| --- | --- |
+| Rust engine: stable and Rust 1.88, native tests, WASM build | [Engine CI](https://github.com/ruleflow-br/ruleflow-engine-oss/actions/runs/51965267714) · [Security](https://github.com/ruleflow-br/ruleflow-engine-oss/actions/runs/51965267706) |
+| WASM build and Node-based parity checks | [WASM CI](https://github.com/ruleflow-br/ruleflow-wasm-oss/actions/runs/51966055936) · [Security](https://github.com/ruleflow-br/ruleflow-wasm-oss/actions/runs/51966055965) |
+| Browser: real pause/resume, scoped breakpoints, snapshots, timeline, nine new scenarios, existing regression tests and publication | [Chromium + Pages deployment](https://github.com/ruleflow-br/ruleflow-wasm-oss/actions/runs/51966055974) |
+| Standalone examples and local HTTP integrations | [Examples CI](https://github.com/ruleflow-br/ruleflow-examples-oss/actions/runs/51955466768) · [Integrations CI](https://github.com/ruleflow-br/integrations/actions/runs/51955482635) (pinned v0.12.0) |
+
+The browser currently uses the verified engine [v0.12.2 source commit](https://github.com/ruleflow-br/ruleflow-engine-oss/commit/2bac338c8d8780033573b071882e7441cfde9ebf). The original [v0.12.0 open-source release tag](https://github.com/ruleflow-br/ruleflow-engine-oss/releases/tag/v0.12.0) remains available; the workspace package version and RuleFlow Model version are independent. Current CI results are on each repository's Actions tab.
+
+**Scope:** service and human tasks are mocked, waits are instantaneous, branch execution is deterministic (not concurrent external services), and retries are compiled rather than replayed locally. Debug snapshots are bounded and breakpoints are session-scoped. ASL compilation is not AWS deployment.
 
 ## About this portfolio
 
-The original platform also included a Rust/Leptos Studio interface, Go control-plane services and AWS orchestration infrastructure. Those commercial components remain private. Public source releases are deliberately separated from the original histories.
+Gustavo maintains this collection as an engineering showcase of the original RuleFlow platform's core concepts. Development is human-led with AI-assisted tooling; the source, architecture decisions, tests and reproducible builds are provided for independent review.
 
-Development is human-led with AI-assisted tooling. Architecture, design choices, review, testing and release decisions are the focus of this portfolio. Contributions and constructive technical feedback are welcome; use the relevant repository's issue tracker, and report security issues through its [security guidance](https://github.com/ruleflow-br/ruleflow-engine-oss/blob/main/SECURITY.md).
-
-**License:** Apache-2.0, with component-specific notices in each repository. Pre-1.0 software; no hosted service or support SLA is offered.
+The original Rust/Leptos Studio, Go control plane and AWS infrastructure remain private. The public browser Studio is an adaptation of the original visual identity. Each published component is licensed under **Apache-2.0** with its own notices; pre-1.0 software, no hosted service or support SLA. For feedback, use repository issues and the engine's [security guidance](https://github.com/ruleflow-br/ruleflow-engine-oss/blob/main/SECURITY.md).
