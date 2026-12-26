@@ -4,7 +4,7 @@
 
 [![Engine CI](https://github.com/ruleflow-br/ruleflow-engine-oss/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ruleflow-br/ruleflow-engine-oss/actions/workflows/ci.yml) [![Engine security](https://github.com/ruleflow-br/ruleflow-engine-oss/actions/workflows/security.yml/badge.svg?branch=main)](https://github.com/ruleflow-br/ruleflow-engine-oss/actions/workflows/security.yml) [![Release](https://img.shields.io/badge/release-v0.12.0-blue)](https://github.com/ruleflow-br/ruleflow-engine-oss/releases/tag/v0.12.0) [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](https://github.com/ruleflow-br/ruleflow-engine-oss/blob/main/LICENSE)
 
-**[Launch the interactive RuleFlow Playground](https://ruleflow-br.github.io/ruleflow-wasm-oss/)** — edit decision tables and expressions, execute the actual Rust engine in WebAssembly, and inspect the evaluation trace. No account, backend or AWS infrastructure required.
+**[Launch the interactive RuleFlow Playground](https://ruleflow-br.github.io/ruleflow-wasm-oss/)** — edit decision tables and expressions, build [visual workflows](https://ruleflow-br.github.io/ruleflow-wasm-oss/workflow.html), execute the actual Rust engine in WebAssembly, and inspect decision and workflow traces. No account, backend or AWS infrastructure required.
 
 RuleFlow separates business rules from application code. Its engine evaluates versioned decision models, produces explainable execution traces, validates and compares model snapshots, and interprets or compiles workflows. The same core Rust implementation is reused by native and WebAssembly consumers.
 
@@ -15,7 +15,7 @@ Originally built for an AWS-native commercial platform, RuleFlow is now a **loca
 | Repository | What you can review |
 | --- | --- |
 | [**RuleFlow Engine**](https://github.com/ruleflow-br/ruleflow-engine-oss) | Ten-crate Rust workspace: typed values, expression evaluation, decision tables, validation, workflow interpretation, ASL compilation, semantic diffs and HTTP/Lambda adapters. [Release v0.12.0](https://github.com/ruleflow-br/ruleflow-engine-oss/releases/tag/v0.12.0) |
-| [**RuleFlow WASM**](https://github.com/ruleflow-br/ruleflow-wasm-oss) | Thin WebAssembly bindings over the same engine, an interactive [browser playground](https://ruleflow-br.github.io/ruleflow-wasm-oss/), Node-based parity tests and Chromium regression checks. |
+| [**RuleFlow WASM**](https://github.com/ruleflow-br/ruleflow-wasm-oss) | Thin WebAssembly bindings over the same engine, an interactive [browser playground](https://ruleflow-br.github.io/ruleflow-wasm-oss/), visual workflow builder with ASL export, Node-based parity tests and Chromium regression checks. |
 | [**RuleFlow Examples**](https://github.com/ruleflow-br/ruleflow-examples-oss) | Synthetic loan and onboarding models with embedded decision tests and locally verified workflow compilation. |
 | [**RuleFlow Integrations**](https://github.com/ruleflow-br/integrations) | Local HTTP integration demo and multi-language historical control-plane API references. |
 
@@ -31,7 +31,7 @@ Each public project is licensed under Apache-2.0. The former SaaS, including inf
 
 ## Start here
 
-1. [Try the live playground](https://ruleflow-br.github.io/ruleflow-wasm-oss/) — edit a rule and inspect the resulting trace.
+1. [Try the live playground](https://ruleflow-br.github.io/ruleflow-wasm-oss/) — edit a rule and inspect the resulting trace, or [create and simulate a workflow](https://ruleflow-br.github.io/ruleflow-wasm-oss/workflow.html).
 2. [Read the architecture and trade-offs](https://github.com/ruleflow-br/ruleflow-engine-oss/blob/main/docs/architecture.md).
 3. [Run the engine locally](https://github.com/ruleflow-br/ruleflow-engine-oss#quick-start) with the synthetic decision fixture.
 4. [Build the playground locally](https://github.com/ruleflow-br/ruleflow-wasm-oss#build-and-run) or [run both example models](https://github.com/ruleflow-br/ruleflow-examples-oss#run-locally).
