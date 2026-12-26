@@ -2,7 +2,7 @@
 
 **An open-source technical portfolio for deterministic decision automation and workflow orchestration.**
 
-RuleFlow was built as an AWS-native platform for business rules, decision tables, workflow compilation and enterprise governance. The hosted commercial service was discontinued. The project is being prepared for local-first, open-source exploration; no paid hosting or deployed AWS service is required.
+RuleFlow was built as an AWS-native platform for business rules, decision tables, workflow compilation and enterprise governance. The hosted commercial service was discontinued. The engine is now published for local-first, open-source exploration; no paid hosting or deployed AWS service is required.
 
 ## Engineering focus
 
@@ -15,7 +15,7 @@ RuleFlow was built as an AWS-native platform for business rules, decision tables
 
 | Component | Description | Release status |
 | --- | --- | --- |
-| RuleFlow Engine | Rust workspace (10 crates), RuleFlow Model and deterministic execution | 0.12.0 candidate; Rust 1.88 minimum; 116 tests on stable and 1.88 |
+| [RuleFlow Engine](https://github.com/ruleflow-br/ruleflow-engine-oss) | Rust workspace (10 crates), RuleFlow Model and deterministic execution | [v0.12.0 public release](https://github.com/ruleflow-br/ruleflow-engine-oss/releases/tag/v0.12.0), Apache-2.0; Rust 1.88 minimum |
 | RuleFlow WASM | WebAssembly bindings | Candidate validation pending |
 | RuleFlow Studio | Rust/WASM visual modeling interface | Candidate validation pending |
 | [Integrations](https://github.com/ruleflow-br/integrations) | API integration examples | Public |
